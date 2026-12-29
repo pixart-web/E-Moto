@@ -58,9 +58,14 @@ $freshProcessId = static function (array $records): string {
 if ($method === 'GET') {
     $statement = $pdo->query("SELECT setting_key, setting_value FROM app_settings WHERE setting_key LIKE 'state_%'");
     $state = array_fill_keys($allowed, []);
+    $accountingAccess = $hasResourcePermission('chequeArchive', ['chequeArchive'=>['contabilidade']]);
+    $state['chequeArchive'] = [];
     $initialized = false;
     foreach ($statement->fetchAll() as $row) {
         $key = substr($row['setting_key'], 6);
+        if ($key === 'chequeArchive' && $accountingAccess) {
+            $state[$key] = json_decode((string)$row['setting_value'], true, 512, JSON_THROW_ON_ERROR);
+        }
         if (in_array($key, $allowed, true)) $initialized = true;
         if (in_array($key, $allowed, true) && $canRead($key)) {
             $decoded = json_decode((string)$row['setting_value'], true);

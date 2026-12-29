@@ -271,6 +271,15 @@ h1{font-size:28px;line-height:1.2;letter-spacing:-.035em}
 
 /* Secondary controls */
 .accounting-filter,.process-status-filter{border-color:var(--line);background:#fff;border-radius:8px}
+.overdue-cheque-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:.875rem}
+.overdue-cheque-actions label{display:inline-flex;align-items:center;gap:8px;color:var(--ink);cursor:pointer}
+.overdue-cheque-actions [role="status"]{color:var(--muted)}
+.overdue-cheque-actions .btn{margin-inline-start:auto}
+.overdue-cheque-actions .btn:disabled{opacity:.55;cursor:not-allowed}
+.overdue-cheque-actions .btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.overdue-cheque-actions input,.accounting-table .overdue-cheque-select input{width:18px;height:18px;margin:0;accent-color:var(--green);vertical-align:middle;cursor:pointer}
+.accounting-table .overdue-cheque-select{text-align:center;width:1%}
+@media(max-width:760px){.accounting-table{min-width:540px}.accounting-table :is(th,td):nth-child(n){display:table-cell}}
 .accounting-filter button.active,.process-status-filter button.active{background:var(--mint);color:var(--green)}
 .absence-type,.role-badge,.user-status{border-radius:999px}
 .admin-user-row{border-color:var(--line)}
@@ -413,6 +422,7 @@ html[data-theme="dark"] .process-table td,html[data-theme="dark"] .process-row,h
 html[data-theme="dark"] .order-action-btn{background:#17231d;border-color:#34463c;color:#b7c7be}
 html[data-theme="dark"] .order-action-btn:hover{background:#21352a;color:#76dba7;border-color:#3d6b53}
 html[data-theme="dark"] .order-action-btn.delete{background:#2b1c1d;border-color:#553033;color:#e88b8b}
+html[data-theme="dark"] .overdue-cheque-actions .btn.danger{background:#2b1c1d;border-color:#553033;color:#e88b8b}
 html[data-theme="dark"] .order-month-control{background:#17231d;border-color:#34463c;color:#91a198}
 html[data-theme="dark"] .order-month-control select{border-color:#34463c;color:#edf5f0;color-scheme:dark}
 html[data-theme="dark"] .crud-icon-delete{background:#2b1c1d!important;border-color:#553033!important;color:#e88b8b!important}
